@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - SportClub</title>
+    <!-- Ruta actualizada para conectar con el CSS en la carpeta anterior -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="pantalla-formulario">
+
+    <div class="login-container">
+        <div class="register-card">
+
+            <!-- Logo -->
+            <div class="logo-container">
+                <!-- Ruta actualizada para conectar con la imagen -->
+                <img src="../assets/img/logo_empresa_letra_v1.png" alt="Logo SportClub" class="logo">
+            </div>
+            <p class="page-subtitle">Creá tu cuenta y empezá a entrenar</p>
+
+            <!-- ESPACIOS VISUALES DE RETROALIMENTACIÓN (Requisito de rúbrica) -->
+            <!-- Ejemplo de mensaje de éxito (Para demostración visual) -->
+            <div style="background-color: #d4edda; color: #155724; padding: 10px 15px; border-radius: 5px; margin-bottom: 20px; font-size: 0.85rem; border: 1px solid #c3e6cb;">
+                ✅ <strong>¡Usuario registrado correctamente!</strong> Ahora puedes iniciar sesión.
+            </div>
+
+            <form action="#" method="POST">
+
+                <!-- SECCIÓN 1: Acceso -->
+                <p class="section-title">Datos de acceso</p>
+
+                <div class="input-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email" required placeholder="tu@correo.com">
+                    <!-- Ejemplo de mensaje de error -->
+                    <span style="color: #dc3545; font-size: 0.8rem; display: block; margin-top: 5px; display: none;">Correo inválido</span>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="password">Contraseña</label>
+                        <input type="password" id="password" name="password" required placeholder="Mínimo 8 caracteres">
+                        <p class="password-hint">Mínimo 8 caracteres</p>
+                    </div>
+                    <div class="input-group">
+                        <label for="password2">Repetir contraseña</label>
+                        <input type="password" id="password2" name="password2" required placeholder="Repetí tu contraseña">
+                        <!-- Ejemplo visual de error en contraseña exigido por rúbrica -->
+                        <span style="color: #dc3545; font-size: 0.8rem; display: block; margin-top: 5px;">Las contraseñas no coinciden</span>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 2: Datos personales -->
+                <p class="section-title">Datos personales</p>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
+                    </div>
+                    <div class="input-group">
+                        <label for="apellido">Apellido</label>
+                        <input type="text" id="apellido" name="apellido" required placeholder="Tu apellido">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="edad">Edad</label>
+                        <input type="number" id="edad" name="edad" min="5" max="99" required placeholder="Tu edad">
+                    </div>
+                    <div class="input-group">
+                        <label for="genero">Género</label>
+                        <select id="genero" name="genero">
+                            <option value="" disabled selected>Seleccioná...</option>
+                            <option value="masculino">Masculino</option>
+                            <option value="femenino">Femenino</option>
+                            <option value="no_binario">No binario</option>
+                            <option value="prefiero_no_decir">Prefiero no decir</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 3: Actividad física -->
+                <p class="section-title">Actividad física</p>
+
+                <div class="input-group" style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 10px; color: #333; font-weight: 600; font-size: 0.9rem;">¿Practicás algún deporte actualmente?</label>
+                    <div class="options-grid">
+                        <label class="option-label">
+                            <input type="radio" name="practica_deporte" value="si"> <span>Sí, regularmente</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="practica_deporte" value="a_veces"> <span>A veces</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="practica_deporte" value="empezando"> <span>Estoy empezando</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="practica_deporte" value="no"> <span>No practico</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="input-group" style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 10px; color: #333; font-weight: 600; font-size: 0.9rem;">¿Qué tipo de actividad te interesa? <span style="font-weight:400; color:#888;">(podés elegir más de una)</span></label>
+                    <div class="options-grid">
+                        <label class="option-label">
+                            <input type="checkbox" name="actividad" value="musculacion"> <span>Musculación</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="actividad" value="cardio"> <span>Cardio / Running</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="actividad" value="deportes_equipo"> <span>Deportes de equipo</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="actividad" value="natacion"> <span>Natación</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="actividad" value="artes_marciales"> <span>Artes marciales</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="actividad" value="yoga_pilates"> <span>Yoga / Pilates</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="actividad" value="clases_grupales"> <span>Clases grupales</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="actividad" value="otro"> <span>Otro</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 4: Objetivo -->
+                <p class="section-title">Tu objetivo</p>
+
+                <div class="input-group" style="margin-bottom: 24px;">
+                    <label style="display: block; margin-bottom: 10px; color: #333; font-weight: 600; font-size: 0.9rem;">¿Cuál es tu principal objetivo al unirte al club?</label>
+                    <div class="options-grid">
+                        <label class="option-label">
+                            <input type="radio" name="objetivo" value="bajar_peso"> <span>Bajar de peso</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="objetivo" value="ganar_musculo"> <span>Ganar músculo</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="objetivo" value="mantenerse_activo"> <span>Mantenerme activo</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="objetivo" value="competir"> <span>Competir</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="objetivo" value="rehabilitacion"> <span>Rehabilitación</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="objetivo" value="socializar"> <span>Socializar / divertirme</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="objetivo" value="bienestar"> <span>Bienestar general</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="objetivo" value="otro"> <span>Otro</span>
+                        </label>
+                    </div>
+                </div>
+
+                <hr class="divider">
+
+                <button type="submit" class="login-btn">Crear mi cuenta</button>
+
+            </form>
+
+            <div class="login-link">
+                ¿Ya tenés cuenta? <a href="login.html">Iniciá sesión</a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

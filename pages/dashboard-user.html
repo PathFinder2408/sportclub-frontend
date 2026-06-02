@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Usuario - SportClub</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<!-- La clase theme-user aplica el color AZUL obligatorio -->
+<body class="dashboard-body theme-user">
+
+    <!-- HEADER OBLIGATORIO -->
+    <header class="dash-header">
+        <div class="dash-logo">
+            <img src="../assets/img/logo_empresa_letra_v1.png" alt="Logo SportClub">
+        </div>
+        <div class="dash-user-actions">
+            <a href="#" class="btn-dash-outline">👤 Mi Perfil</a>
+            <a href="login.html" class="btn-dash-outline btn-logout">🚪 Cerrar Sesión</a>
+        </div>
+    </header>
+
+    <div class="dash-container">
+        <!-- NAVEGACIÓN LATERAL OBLIGATORIA -->
+        <nav class="dash-sidebar">
+            <ul>
+                <li class="active"><a href="#">🏠 Inicio</a></li>
+                <li><a href="#">📅 Mis Reservas</a></li>
+                <li><a href="#">🏋️ Clases Disponibles</a></li>
+                <li><a href="#">👤 Mi Perfil</a></li>
+            </ul>
+        </nav>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="dash-main">
+            
+            <!-- Bienvenida y Perfil Rápido -->
+            <div class="dash-row">
+                <div class="dash-card welcome-card" style="flex: 2;">
+                    <h2>¡Hola, Javier! 👋</h2>
+                    <p>Bienvenido a tu panel. Continúa entrenando para alcanzar tus metas y lograr tu mejor versión.</p>
+                </div>
+                
+                <div class="dash-card profile-card" style="flex: 1;">
+                    <h3>Perfil Rápido</h3>
+                    <p><strong>Nombre:</strong> Javier Ahumada</p>
+                    <p><strong>Correo:</strong> javier@correo.cl</p>
+                    <p><strong>Deporte:</strong> Musculación</p>
+                </div>
+            </div>
+
+            <!-- Reservas del Usuario (Mínimo 5 requeridas) -->
+            <div class="dash-card">
+                <h3 class="card-title">Mis Próximas Reservas</h3>
+                <div class="table-responsive">
+                    <table class="dash-table">
+                        <thead>
+                            <tr>
+                                <th>Clase</th>
+                                <th>Día</th>
+                                <th>Hora</th>
+                                <th>Coach</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Funcional</td><td>Lunes 15</td><td>18:00</td><td>Profe Carlos</td></tr>
+                            <tr><td>Spinning</td><td>Martes 16</td><td>19:00</td><td>Profe Ana</td></tr>
+                            <tr><td>Yoga</td><td>Jueves 18</td><td>09:00</td><td>Profe Luis</td></tr>
+                            <tr><td>Crossfit</td><td>Viernes 19</td><td>20:00</td><td>Profe Carlos</td></tr>
+                            <tr><td>Pilates</td><td>Sábado 20</td><td>10:00</td><td>Profe Ana</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Clases Disponibles (Mínimo 3 requeridas) -->
+            <div class="dash-card">
+                <h3 class="card-title">Clases Disponibles para Inscribir</h3>
+                <div class="classes-grid">
+                    
+                    <div class="class-item">
+                        <div class="class-icon">🥊</div>
+                        <h4>Boxeo</h4>
+                        <p>Clase de alta intensidad cardiovascular.</p>
+                        <button class="btn-dash-primary">Reservar</button>
+                    </div>
+
+                    <div class="class-item">
+                        <div class="class-icon">🏊‍♂️</div>
+                        <h4>Natación</h4>
+                        <p>Mejora tu resistencia en la piscina olímpica.</p>
+                        <button class="btn-dash-primary">Reservar</button>
+                    </div>
+
+                    <div class="class-item">
+                        <div class="class-icon">🧘‍♀️</div>
+                        <h4>Zumba</h4>
+                        <p>Baila y quema calorías de forma divertida.</p>
+                        <button class="btn-dash-primary">Reservar</button>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>

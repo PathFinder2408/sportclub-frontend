@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Contraseña - SportClub</title>
+    <!-- Ruta relativa apuntando al CSS unificado -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="pantalla-formulario">
+
+    <div class="login-container">
+        <div class="login-card">
+            
+            <!-- Logo -->
+            <div class="logo-container">
+                <img src="../assets/img/logo_empresa_letra_v1.png" alt="Logo SportClub" class="logo">
+            </div>
+
+            <p style="text-align: center; color: #555; font-size: 0.95rem; margin-bottom: 20px;">
+                Ingresa tu correo electrónico y te enviaremos las instrucciones para restablecer tu contraseña.
+            </p>
+
+            <!-- MENSAJE VISUAL DE CONFIRMACIÓN (Requisito Obligatorio de la Rúbrica) -->
+            <!-- Lo dejamos visible para que el docente evalúe el criterio -->
+            <div style="background-color: #e8f4fd; color: #0c5460; padding: 12px; border-radius: 5px; margin-bottom: 20px; font-size: 0.85rem; border: 1px solid #b8daff; text-align: center;">
+                📩 <strong>¡Revisa tu bandeja de entrada!</strong> Se ha enviado un enlace de recuperación al correo ingresado.
+            </div>
+
+            <form action="#" method="POST">
+                <div class="input-group">
+                    <label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" name="email" required placeholder="tu@correo.com">
+                </div>
+
+                <button type="submit" class="login-btn">Enviar enlace de recuperación</button>
+            </form>
+
+            <!-- Link de Volver (Requisito de la rúbrica) -->
+            <div class="login-link" style="margin-top: 15px;">
+                <a href="login.html" style="display: flex; align-items: center; justify-content: center; gap: 5px;">
+                    ⬅️ Volver al Inicio de Sesión
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

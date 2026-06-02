@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Administrador - SportClub</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<!-- La clase theme-admin aplica el color ROJO obligatorio para diferenciar el perfil -->
+<body class="dashboard-body theme-admin">
+
+    <!-- HEADER OBLIGATORIO -->
+    <header class="dash-header">
+        <div class="dash-logo">
+            <img src="../assets/img/logo_empresa_letra_v1.png" alt="Logo SportClub">
+        </div>
+        <div class="dash-user-actions">
+            <a href="#" class="btn-dash-outline">👤 Mi Perfil</a>
+            <a href="login.html" class="btn-dash-outline btn-logout">🚪 Cerrar Sesión</a>
+        </div>
+    </header>
+
+    <div class="dash-container">
+        <!-- NAVEGACIÓN LATERAL OBLIGATORIA ADMIN -->
+        <nav class="dash-sidebar">
+            <ul>
+                <li class="active"><a href="#">👥 Usuarios</a></li>
+                <li><a href="#">📊 Reportes</a></li>
+                <li><a href="#">⚙️ Configuración</a></li>
+                <li><a href="#">🏋️ Clases</a></li>
+            </ul>
+        </nav>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="dash-main">
+            
+            <div class="dash-row">
+                <div class="dash-card welcome-card" style="flex: 1;">
+                    <h2>Panel de Administración</h2>
+                    <p>Control general del sistema SportClub.</p>
+                </div>
+            </div>
+
+            <!-- CARDS ESTADÍSTICAS OBLIGATORIAS -->
+            <div class="classes-grid" style="margin-bottom: 20px;">
+                <div class="dash-card" style="text-align: center; margin-bottom: 0;">
+                    <h3 style="color: #666; font-size: 1rem;">Total Usuarios</h3>
+                    <p style="font-size: 2.5rem; font-weight: bold; color: var(--color-rol);">1,245</p>
+                </div>
+                <div class="dash-card" style="text-align: center; margin-bottom: 0;">
+                    <h3 style="color: #666; font-size: 1rem;">Total Coaches</h3>
+                    <p style="font-size: 2.5rem; font-weight: bold; color: var(--color-rol);">12</p>
+                </div>
+                <div class="dash-card" style="text-align: center; margin-bottom: 0;">
+                    <h3 style="color: #666; font-size: 1rem;">Total Clases</h3>
+                    <p style="font-size: 2.5rem; font-weight: bold; color: var(--color-rol);">48</p>
+                </div>
+            </div>
+
+            <div class="dash-row">
+                <!-- PANEL REPORTES -->
+                <div class="dash-card" style="flex: 1;">
+                    <h3 class="card-title">Reportes Rápidos</h3>
+                    <ul style="list-style: none;">
+                        <li style="padding: 10px 0; border-bottom: 1px solid #eee;">
+                            <strong>Clases más solicitadas:</strong><br>
+                            <span style="color: #666;">1. Crossfit (85%) | 2. Funcional (78%)</span>
+                        </li>
+                        <li style="padding: 10px 0; border-bottom: 1px solid #eee;">
+                            <strong>Usuarios Activos Hoy:</strong><br>
+                            <span style="color: #666;">342 personas</span>
+                        </li>
+                        <li style="padding: 10px 0;">
+                            <strong>Reservas del Día:</strong><br>
+                            <span style="color: #666;">128 reservas confirmadas</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- CONFIGURACIÓN RÁPIDA -->
+                <div class="dash-card" style="flex: 1;">
+                    <h3 class="card-title">Configuración Rápida</h3>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <button class="btn-dash-primary" style="background-color: var(--color-rol);">➕ Crear Usuario</button>
+                        <button class="btn-dash-outline" style="text-align: center; display: block; width: 100%;">✏️ Editar Sistema</button>
+                        <button class="btn-dash-outline" style="text-align: center; display: block; width: 100%;">⚙️ Configuración General</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABLA USUARIOS (Mínimo 5 registros con datos específicos) -->
+            <div class="dash-card">
+                <h3 class="card-title">Gestión de Usuarios</h3>
+                <div class="table-responsive">
+                    <table class="dash-table">
+                        <thead>
+                            <tr>
+                                <th>RUT</th>
+                                <th>Nombre Completo</th>
+                                <th>Rol</th>
+                                <th>Estado</th>
+                                <th>Fecha Registro</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>19.123.456-7</td><td>Javier Ahumada</td><td>Usuario</td><td><span style="color: green; font-weight: bold;">Activo</span></td><td>15/03/24</td></tr>
+                            <tr><td>18.987.654-3</td><td>Carlos Martínez</td><td>Coach</td><td><span style="color: green; font-weight: bold;">Activo</span></td><td>10/01/24</td></tr>
+                            <tr><td>17.456.789-0</td><td>Luis Pérez</td><td>Administrador</td><td><span style="color: green; font-weight: bold;">Activo</span></td><td>05/11/23</td></tr>
+                            <tr><td>20.333.444-5</td><td>Andrea Silva</td><td>Usuario</td><td><span style="color: red; font-weight: bold;">Inactivo</span></td><td>22/04/24</td></tr>
+                            <tr><td>16.555.666-k</td><td>Felipe Rojas</td><td>Usuario</td><td><span style="color: green; font-weight: bold;">Activo</span></td><td>01/02/24</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>

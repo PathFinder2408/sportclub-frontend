@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Coach - SportClub</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<!-- La clase theme-coach aplica el color VERDE obligatorio -->
+<body class="dashboard-body theme-coach">
+
+    <!-- HEADER OBLIGATORIO -->
+    <header class="dash-header">
+        <div class="dash-logo">
+            <img src="../assets/img/logo_empresa_letra_v1.png" alt="Logo SportClub">
+        </div>
+        <div class="dash-user-actions">
+            <a href="#" class="btn-dash-outline">👤 Mi Perfil</a>
+            <a href="login.html" class="btn-dash-outline btn-logout">🚪 Cerrar Sesión</a>
+        </div>
+    </header>
+
+    <div class="dash-container">
+        <!-- NAVEGACIÓN LATERAL OBLIGATORIA COACH -->
+        <nav class="dash-sidebar">
+            <ul>
+                <li class="active"><a href="#">🏠 Inicio</a></li>
+                <li><a href="#">👥 Alumnos</a></li>
+                <li><a href="#">🏋️ Clases</a></li>
+                <li><a href="#">⏱️ Horarios</a></li>
+            </ul>
+        </nav>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="dash-main">
+            
+            <div class="dash-row">
+                <div class="dash-card welcome-card" style="flex: 1;">
+                    <h2>Panel de Entrenador</h2>
+                    <p>Revisa tus clases del día y el progreso de tus alumnos.</p>
+                </div>
+            </div>
+
+            <!-- PANEL RESUMEN -->
+            <div class="classes-grid" style="margin-bottom: 20px;">
+                <div class="dash-card" style="text-align: center; margin-bottom: 0;">
+                    <h3 style="color: #666; font-size: 1rem;">Total Alumnos</h3>
+                    <p style="font-size: 2.5rem; font-weight: bold; color: var(--color-rol);">45</p>
+                </div>
+                <div class="dash-card" style="text-align: center; margin-bottom: 0;">
+                    <h3 style="color: #666; font-size: 1rem;">Clases Activas</h3>
+                    <p style="font-size: 2.5rem; font-weight: bold; color: var(--color-rol);">3</p>
+                </div>
+                <div class="dash-card" style="text-align: center; margin-bottom: 0;">
+                    <h3 style="color: #666; font-size: 1rem;">Horas Semanales</h3>
+                    <p style="font-size: 2.5rem; font-weight: bold; color: var(--color-rol);">12</p>
+                </div>
+            </div>
+
+            <div class="dash-row">
+                <!-- LISTA DE ALUMNOS (Mínimo 5 requeridos) -->
+                <div class="dash-card" style="flex: 2;">
+                    <h3 class="card-title">Mis Alumnos</h3>
+                    <div class="table-responsive">
+                        <table class="dash-table">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Correo</th>
+                                    <th>Clase Asignada</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Carlos Martínez</td><td>carlos@email.com</td><td>Funcional</td></tr>
+                                <tr><td>Andrea Silva</td><td>andrea@email.com</td><td>Crossfit</td></tr>
+                                <tr><td>Felipe Rojas</td><td>felipe@email.com</td><td>Yoga</td></tr>
+                                <tr><td>María José Pinto</td><td>mj.pinto@email.com</td><td>Funcional</td></tr>
+                                <tr><td>Diego Castro</td><td>diego@email.com</td><td>Crossfit</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- CLASES ASIGNADAS (Mínimo 3 requeridas) -->
+                <div class="dash-card" style="flex: 1;">
+                    <h3 class="card-title">Clases a Cargo</h3>
+                    <ul style="list-style: none;">
+                        <li style="padding: 10px 0; border-bottom: 1px solid #eee;">
+                            <strong>Funcional</strong><br>
+                            <span style="color: #666; font-size: 0.9rem;">Lunes y Jueves - 19:00 hrs</span>
+                        </li>
+                        <li style="padding: 10px 0; border-bottom: 1px solid #eee;">
+                            <strong>Crossfit</strong><br>
+                            <span style="color: #666; font-size: 0.9rem;">Miércoles - 18:00 hrs</span>
+                        </li>
+                        <li style="padding: 10px 0;">
+                            <strong>Yoga</strong><br>
+                            <span style="color: #666; font-size: 0.9rem;">Viernes - 20:00 hrs</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CLASES Y HORARIOS ASIGNADOS (Mínimo 5 datos requeridos) -->
+            <div class="dash-card">
+                <h3 class="card-title">Agenda Semanal detallada</h3>
+                <div class="table-responsive">
+                    <table class="dash-table">
+                        <thead>
+                            <tr>
+                                <th>Nombre Clase</th>
+                                <th>Día</th>
+                                <th>Hora</th>
+                                <th>Cantidad Alumnos</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Funcional</td><td>Lunes</td><td>19:00</td><td>15 alumnos</td></tr>
+                            <tr><td>Crossfit</td><td>Miércoles</td><td>18:00</td><td>20 alumnos</td></tr>
+                            <tr><td>Funcional</td><td>Jueves</td><td>19:00</td><td>12 alumnos</td></tr>
+                            <tr><td>Yoga</td><td>Viernes</td><td>20:00</td><td>18 alumnos</td></tr>
+                            <tr><td>Crossfit Open</td><td>Sábado</td><td>10:00</td><td>25 alumnos</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>
