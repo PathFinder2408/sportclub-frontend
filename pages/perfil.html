@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - SportClub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* ── Avatar con inicial ── */
+        .perfil-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background-color: var(--color-morado, #6f42c1);
+            color: #fff;
+            font-size: 2.2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px auto;
+        }
+
+        /* ── Card lateral con datos principales ── */
+        .perfil-sidebar-card {
+            text-align: center;
+            padding: 24px 16px;
+        }
+        .perfil-sidebar-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+            color: #222;
+        }
+        .perfil-sidebar-card .perfil-rol-badge {
+            margin: 8px 0 16px 0;
+        }
+        .perfil-info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 0.88rem;
+            color: #555;
+            text-align: left;
+        }
+        .perfil-info-item:last-child { border-bottom: none; }
+        .perfil-info-item .icono { font-size: 1rem; }
+
+        /* ── Formularios de edición ── */
+        .form-perfil-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .form-perfil-grid .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .form-perfil-grid label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #444;
+        }
+        .form-perfil-grid input {
+            padding: 9px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+        .form-perfil-grid input:focus {
+            outline: none;
+            border-color: var(--color-morado, #6f42c1);
+        }
+        .input-group-full {
+            grid-column: 1 / -1;
+        }
+
+        /* ── Campos deshabilitados (rol y email en perfil) ── */
+        input[disabled] {
+            background-color: #f5f5f5;
+            color: #999;
+            cursor: not-allowed;
+        }
+
+        /* ── Mensajes de error ── */
+        .err-perfil {
+            color: #dc3545;
+            font-size: 0.78rem;
+            display: none;
+            margin-top: 2px;
+        }
+
+        /* ── Feedback de éxito ── */
+        .feedback-exito {
+            display: none;
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+
+        /* ── Botones del formulario ── */
+        .btn-guardar-perfil {
+            background-color: #198754;
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        .btn-guardar-perfil:hover { background-color: #157347; }
+
+        .btn-cancelar-perfil {
+            background-color: #6c757d;
+            color: #fff;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-editar-perfil {
+            background-color: #0d6efd;
+            color: #fff;
+            border: none;
+            padding: 9px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: bold;
+        }
+        .btn-editar-perfil:hover { background-color: #0b5ed7; }
+
+        /* ── Layout dos columnas ── */
+        .perfil-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (max-width: 768px) {
+            .perfil-layout { grid-template-columns: 1fr; }
+            .form-perfil-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="dashboard-body theme-user">
+
+    <!-- HEADER -->
+    <header class="dash-header">
+        <div class="dash-logo">
+            <img src="../assets/img/logo_empresa_letra_v1.png" alt="Logo SportClub">
+        </div>
+        <div class="dash-user-actions">
+            <a href="dashboard-user.html" class="btn-dash-outline">🏠 Dashboard</a>
+            <a href="login.html" class="btn-dash-outline btn-logout"
+               onclick="localStorage.removeItem('token'); localStorage.removeItem('user');">
+               🚪 Cerrar Sesión
+            </a>
+        </div>
+    </header>
+
+    <div class="dash-container">
+
+        <!-- SIDEBAR -->
+        <nav class="dash-sidebar">
+            <ul>
+                <li><a href="dashboard-user.html">🏠 Inicio</a></li>
+                <li><a href="#">📅 Mis Reservas</a></li>
+                <li><a href="#">🏋️ Clases</a></li>
+                <li class="active"><a href="perfil.html">👤 Mi Perfil</a></li>
+            </ul>
+        </nav>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="dash-main">
+
+            <!-- Título del módulo -->
+            <div class="dash-card" style="margin-bottom: 20px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h2 style="margin-bottom: 4px;">👤 Mi Perfil</h2>
+                        <p style="color: #888; font-size: 0.88rem; margin: 0;">Gestiona tu información personal y preferencias de cuenta</p>
+                    </div>
+                    <!-- Botón editar — visible solo en sección ver -->
+                    <button id="btn-editar-perfil" class="btn-editar-perfil">✏️ Editar Perfil</button>
+                </div>
+            </div>
+
+            <div class="perfil-layout">
+
+                <!-- COLUMNA IZQUIERDA: datos rápidos -->
+                <div class="dash-card perfil-sidebar-card">
+                    <!-- Avatar con inicial del nombre -->
+                    <div class="perfil-avatar" id="perfil-avatar">?</div>
+
+                    <h3 id="perfil-nombre">Cargando...</h3>
+                    <p style="color:#888; font-size:0.82rem; margin-bottom:8px;">Usuario del Sistema</p>
+
+                    <div class="perfil-rol-badge" id="perfil-rol"></div>
+
+                    <div style="margin-top: 16px;">
+                        <div class="perfil-info-item">
+                            <span class="icono">✉️</span>
+                            <span id="perfil-email">—</span>
+                        </div>
+                        <div class="perfil-info-item">
+                            <span class="icono">🎂</span>
+                            <span id="perfil-fecha">—</span>
+                        </div>
+                        <div class="perfil-info-item">
+                            <span class="icono">📅</span>
+                            <span>Registro: <span id="perfil-registro">—</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLUMNA DERECHA: formularios -->
+                <div>
+
+                    <!-- ======================================
+                         SECCIÓN VER PERFIL (estado inicial)
+                         ====================================== -->
+                    <div id="seccion-ver-perfil" class="dash-card">
+                        <h3 class="card-title" style="margin-bottom: 16px;">📋 Información Personal</h3>
+                        <p style="color: #666; font-size: 0.9rem;">
+                            Haz clic en <strong>✏️ Editar Perfil</strong> para modificar tus datos personales.
+                        </p>
+                        <p style="color: #888; font-size: 0.82rem; margin-top: 8px;">
+                            ⚠️ No puedes cambiar tu rol desde este panel.
+                        </p>
+
+                        <!-- Feedback de éxito tras guardar -->
+                        <div id="perfil-feedback" class="feedback-exito"></div>
+                    </div>
+
+                    <!-- ======================================
+                         SECCIÓN EDITAR PERFIL (oculta por defecto)
+                         ====================================== -->
+                    <div id="seccion-editar-perfil" class="dash-card" style="display: none;">
+                        <h3 class="card-title" style="margin-bottom: 16px;">✏️ Editar Información Personal</h3>
+
+                        <form id="form-editar-perfil">
+                            <div class="form-perfil-grid">
+
+                                <div class="input-group">
+                                    <label for="edit-nombre">Nombre completo *</label>
+                                    <input type="text" id="edit-nombre" placeholder="Tu nombre completo">
+                                    <span id="err-edit-nombre" class="err-perfil"></span>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="edit-email">Correo electrónico *</label>
+                                    <input type="email" id="edit-email" placeholder="tu@correo.com">
+                                    <span id="err-edit-email" class="err-perfil"></span>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="edit-fecha">Fecha de nacimiento</label>
+                                    <input type="date" id="edit-fecha">
+                                </div>
+
+                                <!-- Rol deshabilitado: no se puede cambiar desde perfil -->
+                                <div class="input-group">
+                                    <label>Rol</label>
+                                    <input type="text" value="No modificable desde perfil" disabled>
+                                </div>
+
+                            </div>
+
+                            <span id="err-edit-general" class="err-perfil" style="margin-top: 8px;"></span>
+
+                            <div style="display: flex; gap: 12px; margin-top: 20px;">
+                                <button type="submit" class="btn-guardar-perfil">✅ Guardar cambios</button>
+                                <button type="button" id="btn-cancelar-edicion" class="btn-cancelar-perfil">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- ======================================
+                         SECCIÓN CAMBIAR CONTRASEÑA
+                         Siempre visible debajo del formulario
+                         ====================================== -->
+                    <div class="dash-card" style="margin-top: 20px;">
+                        <h3 class="card-title" style="margin-bottom: 16px;">🔒 Cambiar Contraseña</h3>
+
+                        <!-- Feedback de éxito al cambiar contraseña -->
+                        <div id="password-feedback" class="feedback-exito"></div>
+
+                        <form id="form-cambiar-password">
+                            <div class="form-perfil-grid">
+
+                                <div class="input-group input-group-full">
+                                    <label for="pass-actual">Contraseña actual *</label>
+                                    <input type="password" id="pass-actual" placeholder="Ingresa tu contraseña actual">
+                                    <span id="err-pass-actual" class="err-perfil"></span>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="pass-nueva">Nueva contraseña *</label>
+                                    <input type="password" id="pass-nueva" placeholder="Mínimo 8 caracteres">
+                                    <span id="err-pass-nueva" class="err-perfil"></span>
+                                </div>
+
+                                <div class="input-group">
+                                    <label for="pass-confirmar">Confirmar nueva contraseña *</label>
+                                    <input type="password" id="pass-confirmar" placeholder="Repite la nueva contraseña">
+                                    <span id="err-pass-confirmar" class="err-perfil"></span>
+                                </div>
+
+                            </div>
+
+                            <p style="font-size:0.78rem; color:#888; margin-top:8px;">
+                                ℹ️ La contraseña debe tener al menos 8 caracteres.
+                            </p>
+
+                            <span id="err-pass-general" class="err-perfil"></span>
+
+                            <div style="margin-top: 16px;">
+                                <button type="submit" class="btn-guardar-perfil">🔒 Actualizar contraseña</button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+                <!-- fin columna derecha -->
+
+            </div>
+            <!-- fin perfil-layout -->
+
+        </main>
+    </div>
+
+    <script src="../js/perfil.js"></script>
+
+</body>
+</html>

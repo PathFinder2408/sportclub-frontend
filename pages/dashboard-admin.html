@@ -5,23 +5,231 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Administrador - SportClub</title>
     <link rel="stylesheet" href="../css/style.css">
+    <style>
+
+        /* ================================================
+           MODAL — FONDO OSCURO SEMITRANSPARENTE
+           Cubre toda la pantalla con overlay negro + blur
+           ================================================ */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.activo {
+            display: flex;
+            animation: fadeInOverlay 0.25s ease;
+        }
+        @keyframes fadeInOverlay {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        /* ================================================
+           MODAL — CARD CENTRAL CON ANIMACIÓN
+           ================================================ */
+        .modal-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 32px;
+            width: 90%;
+            max-width: 560px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: slideUpCard 0.3s ease;
+        }
+        @keyframes slideUpCard {
+            from { opacity: 0; transform: translateY(30px) scale(0.97); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* ── Header del modal ── */
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        .modal-header h3 {
+            font-size: 1.15rem;
+            color: var(--color-rol);
+            margin: 0;
+        }
+        .btn-modal-cerrar {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: #888;
+            padding: 0 4px;
+            transition: color 0.2s;
+        }
+        .btn-modal-cerrar:hover { color: #333; }
+
+        /* ── Grid del formulario ── */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .form-grid .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .form-grid .input-group.full { grid-column: 1 / -1; }
+        .form-grid label {
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: #444;
+        }
+        .form-grid input,
+        .form-grid select {
+            padding: 9px 12px;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: border-color 0.2s;
+        }
+        .form-grid input:focus,
+        .form-grid select:focus {
+            outline: none;
+            border-color: var(--color-rol);
+        }
+        .password-hint { font-size: 0.73rem; color: #aaa; margin-top: 2px; }
+        .err-form { color: #dc3545; font-size: 0.76rem; display: none; margin-top: 2px; }
+
+        /* ── Acciones del modal ── */
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+            justify-content: flex-end;
+        }
+        .btn-guardar {
+            background-color: var(--color-rol);
+            color: #fff;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: opacity 0.2s;
+        }
+        .btn-guardar:hover { opacity: 0.88; }
+        .btn-cancelar-modal {
+            background-color: #f0f0f0;
+            color: #555;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        .btn-cancelar-modal:hover { background-color: #e0e0e0; }
+
+        /* ── Botones tabla ── */
+        .btn-editar {
+            background-color: #0d6efd;
+            color: #fff;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            margin-right: 6px;
+            transition: opacity 0.2s;
+        }
+        .btn-editar:hover { opacity: 0.85; }
+        .btn-eliminar {
+            background-color: #dc3545;
+            color: #fff;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            transition: opacity 0.2s;
+        }
+        .btn-eliminar:hover { opacity: 0.85; }
+
+        /* ── Modal confirmación eliminar ── */
+        #panel-confirmar {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 1100;
+            justify-content: center;
+            align-items: center;
+        }
+        #panel-confirmar.activo {
+            display: flex;
+            animation: fadeInOverlay 0.25s ease;
+        }
+        .confirmar-box {
+            background: #fff;
+            padding: 32px;
+            border-radius: 14px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideUpCard 0.3s ease;
+        }
+        .confirmar-box p { margin-bottom: 24px; color: #444; font-size: 0.95rem; line-height: 1.5; }
+        .confirmar-btns { display: flex; gap: 12px; justify-content: center; }
+
+        /* ── Alerta feedback ── */
+        #alerta-crud {
+            display: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 0.88rem;
+            font-weight: bold;
+        }
+
+    </style>
 </head>
-<!-- La clase theme-admin aplica el color ROJO obligatorio para diferenciar el perfil -->
 <body class="dashboard-body theme-admin">
 
-    <!-- HEADER OBLIGATORIO -->
+    <!-- HEADER -->
     <header class="dash-header">
         <div class="dash-logo">
             <img src="../assets/img/logo_empresa_letra_v1.png" alt="Logo SportClub">
         </div>
         <div class="dash-user-actions">
-            <a href="#" class="btn-dash-outline">👤 Mi Perfil</a>
-            <a href="login.html" class="btn-dash-outline btn-logout">🚪 Cerrar Sesión</a>
+            <span style="font-size: 0.85rem; color: #555; margin-right: 10px;">
+                👤 <span id="admin-nombre">Admin</span>
+            </span>
+            <a href="perfil.html" class="btn-dash-outline">👤 Mi Perfil</a>
+            <a href="login.html" class="btn-dash-outline btn-logout"
+               onclick="localStorage.removeItem('token'); localStorage.removeItem('user');">
+               🚪 Cerrar Sesión
+            </a>
         </div>
     </header>
 
     <div class="dash-container">
-        <!-- NAVEGACIÓN LATERAL OBLIGATORIA ADMIN -->
+
+        <!-- SIDEBAR -->
         <nav class="dash-sidebar">
             <ul>
                 <li class="active"><a href="#">👥 Usuarios</a></li>
@@ -33,15 +241,8 @@
 
         <!-- CONTENIDO PRINCIPAL -->
         <main class="dash-main">
-            
-            <div class="dash-row">
-                <div class="dash-card welcome-card" style="flex: 1;">
-                    <h2>Panel de Administración</h2>
-                    <p>Control general del sistema SportClub.</p>
-                </div>
-            </div>
 
-            <!-- CARDS ESTADÍSTICAS OBLIGATORIAS -->
+            <!-- Cards estadísticas -->
             <div class="classes-grid" style="margin-bottom: 20px;">
                 <div class="dash-card" style="text-align: center; margin-bottom: 0;">
                     <h3 style="color: #666; font-size: 1rem;">Total Usuarios</h3>
@@ -57,57 +258,37 @@
                 </div>
             </div>
 
-            <div class="dash-row">
-                <!-- PANEL REPORTES -->
-                <div class="dash-card" style="flex: 1;">
-                    <h3 class="card-title">Reportes Rápidos</h3>
-                    <ul style="list-style: none;">
-                        <li style="padding: 10px 0; border-bottom: 1px solid #eee;">
-                            <strong>Clases más solicitadas:</strong><br>
-                            <span style="color: #666;">1. Crossfit (85%) | 2. Funcional (78%)</span>
-                        </li>
-                        <li style="padding: 10px 0; border-bottom: 1px solid #eee;">
-                            <strong>Usuarios Activos Hoy:</strong><br>
-                            <span style="color: #666;">342 personas</span>
-                        </li>
-                        <li style="padding: 10px 0;">
-                            <strong>Reservas del Día:</strong><br>
-                            <span style="color: #666;">128 reservas confirmadas</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- CONFIGURACIÓN RÁPIDA -->
-                <div class="dash-card" style="flex: 1;">
-                    <h3 class="card-title">Configuración Rápida</h3>
-                    <div style="display: flex; flex-direction: column; gap: 15px;">
-                        <button class="btn-dash-primary" style="background-color: var(--color-rol);">➕ Crear Usuario</button>
-                        <button class="btn-dash-outline" style="text-align: center; display: block; width: 100%;">✏️ Editar Sistema</button>
-                        <button class="btn-dash-outline" style="text-align: center; display: block; width: 100%;">⚙️ Configuración General</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TABLA USUARIOS (Mínimo 5 registros con datos específicos) -->
+            <!-- GESTIÓN DE USUARIOS -->
             <div class="dash-card">
-                <h3 class="card-title">Gestión de Usuarios</h3>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <div>
+                        <h3 class="card-title" style="margin-bottom: 4px;">👥 Gestión de Usuarios</h3>
+                        <p style="font-size: 0.85rem; color: #888; margin: 0;">Administra los usuarios del sistema</p>
+                    </div>
+                    <button id="btn-nuevo-usuario"
+                            style="background-color: var(--color-rol); color:#fff; border:none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.9rem;">
+                        ➕ Nuevo Usuario
+                    </button>
+                </div>
+
+                <div id="alerta-crud"></div>
+
                 <div class="table-responsive">
                     <table class="dash-table">
                         <thead>
                             <tr>
-                                <th>RUT</th>
+                                <th>ID</th>
                                 <th>Nombre Completo</th>
+                                <th>Email</th>
                                 <th>Rol</th>
-                                <th>Estado</th>
                                 <th>Fecha Registro</th>
+                                <th>Acciones</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr><td>19.123.456-7</td><td>Javier Ahumada</td><td>Usuario</td><td><span style="color: green; font-weight: bold;">Activo</span></td><td>15/03/24</td></tr>
-                            <tr><td>18.987.654-3</td><td>Carlos Martínez</td><td>Coach</td><td><span style="color: green; font-weight: bold;">Activo</span></td><td>10/01/24</td></tr>
-                            <tr><td>17.456.789-0</td><td>Luis Pérez</td><td>Administrador</td><td><span style="color: green; font-weight: bold;">Activo</span></td><td>05/11/23</td></tr>
-                            <tr><td>20.333.444-5</td><td>Andrea Silva</td><td>Usuario</td><td><span style="color: red; font-weight: bold;">Inactivo</span></td><td>22/04/24</td></tr>
-                            <tr><td>16.555.666-k</td><td>Felipe Rojas</td><td>Usuario</td><td><span style="color: green; font-weight: bold;">Activo</span></td><td>01/02/24</td></tr>
+                        <tbody id="tabla-usuarios-body">
+                            <tr>
+                                <td colspan="6" style="text-align:center; color:#888;">Cargando usuarios...</td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -115,6 +296,91 @@
 
         </main>
     </div>
+
+
+    <!-- ================================================
+         MODAL CREAR / EDITAR USUARIO
+         Se activa con clase "activo"
+         ================================================ -->
+    <div id="modal-usuario" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-titulo">➕ Nuevo Usuario</h3>
+                <button class="btn-modal-cerrar" id="btn-modal-cerrar">✕</button>
+            </div>
+
+            <input type="hidden" id="usuario-id">
+
+            <form id="form-usuario">
+                <div class="form-grid">
+
+                    <div class="input-group full">
+                        <label for="form-nombre">Nombre completo *</label>
+                        <input type="text" id="form-nombre" placeholder="Ej: Juan Pérez">
+                        <span id="err-nombre" class="err-form"></span>
+                    </div>
+
+                    <div class="input-group full">
+                        <label for="form-email">Correo electrónico *</label>
+                        <input type="email" id="form-email" placeholder="juan@demo.cl">
+                        <span id="err-email" class="err-form"></span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="form-password">Contraseña *</label>
+                        <input type="password" id="form-password" placeholder="Mínimo 8 caracteres">
+                        <p class="password-hint">Al editar, déjala en blanco para no cambiarla.</p>
+                        <span id="err-password" class="err-form"></span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="form-password2">Confirmar contraseña *</label>
+                        <input type="password" id="form-password2" placeholder="Repetir contraseña">
+                        <span id="err-password2" class="err-form"></span>
+                    </div>
+
+                    <div class="input-group full">
+                        <label for="form-rol">Rol *</label>
+                        <select id="form-rol">
+                            <option value="user">Usuario</option>
+                            <option value="coach">Coach</option>
+                            <option value="admin">Administrador</option>
+                        </select>
+                        <span id="err-general" class="err-form"></span>
+                    </div>
+
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="btn-cancelar" class="btn-cancelar-modal">Cancelar</button>
+                    <button type="submit" class="btn-guardar">💾 Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ================================================
+         MODAL CONFIRMACIÓN ELIMINAR
+         ================================================ -->
+    <div id="panel-confirmar">
+        <div class="confirmar-box">
+            <h4 style="color:#dc3545; margin-bottom: 12px; font-size:1.1rem;">⚠️ Confirmar eliminación</h4>
+            <p id="confirmar-msg"></p>
+            <div class="confirmar-btns">
+                <button id="btn-confirmar-si"
+                        style="background:#dc3545; color:#fff; border:none; padding:10px 28px; border-radius:8px; cursor:pointer; font-weight:bold;">
+                    Sí, eliminar
+                </button>
+                <button id="btn-confirmar-no"
+                        style="background:#f0f0f0; color:#555; border:none; padding:10px 20px; border-radius:8px; cursor:pointer;">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/admin.js"></script>
 
 </body>
 </html>
