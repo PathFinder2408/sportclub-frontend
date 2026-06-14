@@ -5,72 +5,356 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - SportClub</title>
     <link rel="stylesheet" href="../css/style.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body.pantalla-formulario {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('../assets/img/fondo-deporte.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            transition: background 0.4s ease;
+        }
+        body.pantalla-formulario::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: 0;
+            transition: background 0.4s ease;
+        }
+
+        .login-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 460px;
+            padding: 20px;
+        }
+
+        /* ── PASO 1: Selector de rol ── */
+        .rol-selector {
+            text-align: center;
+            animation: fadeUp 0.4s ease;
+        }
+        .rol-selector .logo-top { margin-bottom: 28px; }
+        .rol-selector .logo-top img {
+            height: 60px;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+        }
+        .rol-selector h2 {
+            color: #fff;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .rol-selector > p {
+            color: rgba(255,255,255,0.65);
+            font-size: 0.9rem;
+            margin-bottom: 28px;
+        }
+        .rol-cards { display: flex; flex-direction: column; gap: 12px; }
+        .rol-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 22px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(255,255,255,0.2);
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            text-align: left;
+        }
+        .rol-card:hover {
+            background: rgba(255,255,255,0.18);
+            border-color: rgba(255,255,255,0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+        .rol-card-icon {
+            width: 48px; height: 48px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; flex-shrink: 0;
+        }
+        .rol-card[data-rol="user"]  .rol-card-icon { background: rgba(25,135,84,0.3); }
+        .rol-card[data-rol="coach"] .rol-card-icon { background: rgba(13,110,253,0.3); }
+        .rol-card[data-rol="admin"] .rol-card-icon { background: rgba(220,53,69,0.3); }
+        .rol-card-info h3 { color: #fff; font-size: 1rem; font-weight: 700; margin-bottom: 2px; }
+        .rol-card-info p  { color: rgba(255,255,255,0.6); font-size: 0.8rem; margin: 0; }
+        .rol-card-arrow {
+            margin-left: auto;
+            color: rgba(255,255,255,0.4);
+            font-size: 1.1rem;
+            transition: transform 0.2s;
+        }
+        .rol-card:hover .rol-card-arrow {
+            transform: translateX(4px);
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* ── PASO 2: Formulario ── */
+        .login-form-panel { display: none; }
+        .login-card-pro {
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 36px 32px;
+            box-shadow: 0 24px 64px rgba(0,0,0,0.25);
+        }
+        .form-header {
+            display: flex; align-items: center; gap: 14px;
+            margin-bottom: 28px; padding-bottom: 20px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .form-header-icon {
+            width: 46px; height: 46px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem; flex-shrink: 0;
+        }
+        .form-header-text h3 { font-size: 1.05rem; font-weight: 700; color: #111; margin-bottom: 2px; }
+        .form-header-text p  { font-size: 0.78rem; color: #999; }
+        .btn-volver {
+            background: #f5f5f5;
+            border: 1px solid #e0e0e0;
+            cursor: pointer;
+            color: #555;
+            font-size: 0.82rem;
+            display: flex; align-items: center; gap: 5px;
+            margin-left: auto;
+            padding: 7px 14px;
+            border-radius: 20px;
+            transition: all 0.15s;
+            font-weight: 600;
+        }
+        .btn-volver:hover { background: #eaeaea; color: #222; }
+        .campo-grupo { margin-bottom: 18px; }
+        .campo-grupo label {
+            display: block; font-size: 0.82rem; font-weight: 600;
+            color: #444; margin-bottom: 7px;
+        }
+        .campo-grupo input {
+            width: 100%; padding: 11px 14px;
+            border: 1.5px solid #e8e8e8; border-radius: 10px;
+            font-size: 0.92rem; color: #222;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #fafafa;
+        }
+        .campo-grupo input:focus {
+            outline: none;
+            border-color: var(--login-color, #6f42c1);
+            box-shadow: 0 0 0 3px var(--login-color-light, rgba(111,66,193,0.1));
+            background: #fff;
+        }
+        .btn-login-pro {
+            width: 100%; padding: 12px; border: none;
+            border-radius: 10px; font-size: 0.95rem; font-weight: 700;
+            color: #fff; cursor: pointer; margin-top: 8px;
+            background: var(--login-color, #6f42c1);
+            transition: opacity 0.2s, transform 0.15s;
+        }
+        .btn-login-pro:hover { opacity: 0.9; transform: translateY(-1px); }
+        #login-error {
+            display: none;
+            background: #fff0f0; border: 1px solid #ffcdd2;
+            color: #c62828; padding: 10px 14px; border-radius: 8px;
+            font-size: 0.84rem; margin-bottom: 14px; font-weight: 500;
+        }
+        .login-links {
+            display: flex; justify-content: space-between;
+            margin-top: 18px; padding-top: 16px;
+            border-top: 1px solid #f0f0f0;
+        }
+        .login-links a {
+            font-size: 0.8rem; color: var(--login-color, #6f42c1);
+            text-decoration: none; font-weight: 500; transition: opacity 0.15s;
+        }
+        .login-links a:hover { opacity: 0.75; }
+
+        /* Colores por rol */
+        body[data-rol="user"]  { --login-color: #198754; --login-color-light: rgba(25,135,84,0.1); }
+        body[data-rol="coach"] { --login-color: #0d6efd; --login-color-light: rgba(13,110,253,0.1); }
+        body[data-rol="admin"] { --login-color: #dc3545; --login-color-light: rgba(220,53,69,0.1); }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+    </style>
 </head>
 <body class="pantalla-formulario">
 
-    <div class="login-container">
-        <div class="login-card">
-            
-            <div class="logo-container">
+    <div class="login-wrapper">
+
+        <!-- PASO 1: SELECTOR DE ROL -->
+        <div class="rol-selector" id="paso-rol">
+            <div class="logo-top">
                 <a href="../index.html">
-    <img src="../assets/img/logo_empresa_letra_v1.png" alt="Logo SportClub" class="logo">
-</a>
+                    <img src="../assets/img/logo_empresa_letra_v1.png" alt="SportClub">
+                </a>
             </div>
+            <h2>Bienvenido a SportClub</h2>
+            <p>Selecciona tu perfil para continuar</p>
+            <div class="rol-cards">
 
-            <!-- Mensaje de éxito tras registro exitoso -->
-            <!-- El JS lo activa si viene desde registro.html -->
-            <div
-                id="msg-registro-exitoso"
-                style="background-color: #d4edda; color: #155724; padding: 10px 15px; border-radius: 5px; margin-bottom: 15px; font-size: 0.85rem; border: 1px solid #c3e6cb; display: none; text-align: center;">
-            </div>
-
-            <form id="login-form">
-                <div class="input-group">
-                    <label for="email">Correo Electrónico</label>
-                    <input type="email" id="email" name="email" required placeholder="tu@correo.com">
+                <div class="rol-card" data-rol="user"
+                     onclick="seleccionarRol('user', '👤', 'Usuario', 'Accede a tus clases y reservas')">
+                    <div class="rol-card-icon">👤</div>
+                    <div class="rol-card-info">
+                        <h3>Usuario</h3>
+                        <p>Accede a tus clases y reservas</p>
+                    </div>
+                    <span class="rol-card-arrow">›</span>
                 </div>
 
-                <div class="input-group">
-                    <label for="password">Contraseña</label>
-                    <input type="password" id="password" name="password" required placeholder="********">
+                <div class="rol-card" data-rol="coach"
+                     onclick="seleccionarRol('coach', '🏋️', 'Coach', 'Gestiona tus alumnos y horarios')">
+                    <div class="rol-card-icon">🏋️</div>
+                    <div class="rol-card-info">
+                        <h3>Coach</h3>
+                        <p>Gestiona tus alumnos y horarios</p>
+                    </div>
+                    <span class="rol-card-arrow">›</span>
                 </div>
 
-                <p id="login-error" style="color: #dc3545; text-align: center; display: none; font-size: 0.9rem; margin-bottom: 10px; font-weight: bold;"></p>
-
-                <button type="submit" class="login-btn">Ingresar</button>
-            </form>
-
-            <div class="links-container">
-                <a href="recuperacion.html">¿Olvidaste tu contraseña?</a>
-                <a href="registro.html">Crear una cuenta nueva</a>
-            </div>
-
-            <hr class="divider">
-
-            <!-- Accesos rápidos para revisión del docente -->
-            <div class="accesos-rapidos" style="text-align: center; margin-top: 15px;">
-                <p style="font-size: 0.8rem; color: #888; margin-bottom: 10px;">Accesos rápidos (Revisión):</p>
-                <div style="display: flex; justify-content: center; gap: 15px;">
-                    <a href="dashboard-user.html" style="font-size: 0.8rem; color: var(--color-morado); text-decoration: none; font-weight: bold;">👤 Usuario</a>
-                    <a href="dashboard-coach.html" style="font-size: 0.8rem; color: var(--color-morado); text-decoration: none; font-weight: bold;">🏋️ Coach</a>
-                    <a href="dashboard-admin.html" style="font-size: 0.8rem; color: var(--color-morado); text-decoration: none; font-weight: bold;">⚙️ Admin</a>
+                <div class="rol-card" data-rol="admin"
+                     onclick="seleccionarRol('admin', '⚙️', 'Administrador', 'Control total del sistema')">
+                    <div class="rol-card-icon">⚙️</div>
+                    <div class="rol-card-info">
+                        <h3>Administrador</h3>
+                        <p>Control total del sistema</p>
+                    </div>
+                    <span class="rol-card-arrow">›</span>
                 </div>
-            </div>
 
+            </div>
         </div>
+
+        <!-- PASO 2: FORMULARIO DE LOGIN -->
+        <div class="login-form-panel" id="paso-form">
+            <div class="login-card-pro">
+
+                <div class="form-header">
+                    <div class="form-header-icon" id="form-icon"
+                         style="background: rgba(111,66,193,0.12);">👤</div>
+                    <div class="form-header-text">
+                        <h3 id="form-rol-nombre">Usuario</h3>
+                        <p id="form-rol-desc">Ingresa tus credenciales</p>
+                    </div>
+                    <button type="button" class="btn-volver" id="btn-volver">
+                        ← Volver
+                    </button>
+                </div>
+
+                <div id="msg-registro-exitoso"
+                     style="display:none; background:#e8f5e9; color:#2e7d32; padding:10px 14px;
+                            border-radius:8px; font-size:0.84rem; margin-bottom:14px; font-weight:500;">
+                </div>
+
+                <p id="login-error"></p>
+
+                <form id="login-form">
+                    <div class="campo-grupo">
+                        <label for="email">Correo electrónico</label>
+                        <input type="email" id="email" name="email"
+                               placeholder="tu@correo.com" autocomplete="email">
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="password">Contraseña</label>
+                        <input type="password" id="password" name="password"
+                               placeholder="••••••••" autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn-login-pro">Ingresar</button>
+                </form>
+
+                <div class="login-links">
+                    <a href="recuperacion.html">¿Olvidaste tu contraseña?</a>
+                    <a href="registro.html" id="link-registro">Crear cuenta</a>
+                </div>
+
+            </div>
+        </div>
+
     </div>
 
     <script src="../js/login.js"></script>
-
-    <!-- Mostrar mensaje de registro exitoso si viene desde registro.html -->
     <script>
-        const msgRegistro = sessionStorage.getItem("registro_exitoso");
-        if (msgRegistro) {
+        // ── Botón volver con addEventListener (no onclick inline) ──
+        document.getElementById("btn-volver").addEventListener("click", volverSelector);
+
+        // ── Mostrar mensaje de registro exitoso ──
+        const msgReg = sessionStorage.getItem("registro_exitoso");
+        if (msgReg) {
+            seleccionarRol('user', '👤', 'Usuario', 'Accede a tus clases y reservas');
             const div = document.getElementById("msg-registro-exitoso");
-            div.textContent = "✅ " + msgRegistro;
+            div.textContent = "✅ " + msgReg;
             div.style.display = "block";
-            // Limpiar el mensaje para que no aparezca si recarga la página
             sessionStorage.removeItem("registro_exitoso");
+        }
+
+        // ── Seleccionar rol ──
+        function seleccionarRol(rol, icono, nombre, desc) {
+            document.body.setAttribute("data-rol", rol);
+
+            document.getElementById("form-icon").textContent = icono;
+            document.getElementById("form-icon").style.background =
+                rol === "user"  ? "rgba(25,135,84,0.12)" :
+                rol === "coach" ? "rgba(13,110,253,0.12)" :
+                                  "rgba(220,53,69,0.12)";
+            document.getElementById("form-rol-nombre").textContent = nombre;
+            document.getElementById("form-rol-desc").textContent   = desc;
+
+            // Cambiar link de registro según rol
+            const linkRegistro = document.getElementById("link-registro");
+            if (rol === "admin") {
+                linkRegistro.style.display = "none";
+            } else if (rol === "coach") {
+                linkRegistro.style.display = "inline";
+                linkRegistro.href = "registro-coach.html";
+                linkRegistro.textContent = "Crear cuenta Coach";
+            } else {
+                linkRegistro.style.display = "inline";
+                linkRegistro.href = "registro.html";
+                linkRegistro.textContent = "Crear cuenta";
+            }
+
+            document.getElementById("paso-rol").style.display = "none";
+            const pasoForm = document.getElementById("paso-form");
+            pasoForm.style.display = "block";
+            pasoForm.style.animation = "none";
+            pasoForm.offsetHeight;
+            pasoForm.style.animation = "fadeUp 0.35s ease";
+            setTimeout(() => document.getElementById("email").focus(), 100);
+        }
+
+        // ── Volver al selector ──
+        function volverSelector() {
+            document.body.removeAttribute("data-rol");
+            document.getElementById("paso-form").style.display = "none";
+            document.getElementById("login-error").style.display = "none";
+            document.getElementById("email").value = "";
+            document.getElementById("password").value = "";
+
+            // Restaurar link de registro
+            const linkRegistro = document.getElementById("link-registro");
+            linkRegistro.style.display = "inline";
+            linkRegistro.href = "registro.html";
+            linkRegistro.textContent = "Crear cuenta";
+
+            const pasoRol = document.getElementById("paso-rol");
+            pasoRol.style.display = "block";
+            pasoRol.style.animation = "none";
+            pasoRol.offsetHeight;
+            pasoRol.style.animation = "fadeUp 0.35s ease";
         }
     </script>
 </body>

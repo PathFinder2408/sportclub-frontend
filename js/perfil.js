@@ -268,24 +268,44 @@ function mostrarErrorPerfil(idSpan, mensaje) {
         span.textContent = mensaje;
         span.style.display = "block";
     }
-}
 
-// Limpia errores del formulario de edición
+    // Agregar borde rojo al input asociado
+    const mapaInputs = {
+        "err-edit-nombre":    "edit-nombre",
+        "err-edit-email":     "edit-email",
+        "err-pass-actual":    "pass-actual",
+        "err-pass-nueva":     "pass-nueva",
+        "err-pass-confirmar": "pass-confirmar"
+    };
+    const inputId = mapaInputs[idSpan];
+    if (inputId) {
+        const input = document.getElementById(inputId);
+        if (input) input.style.border = "1.5px solid #dc3545";
+    }
+}
 function limpiarErroresPerfil() {
     ["err-edit-nombre", "err-edit-email", "err-edit-general"].forEach(id => {
         const el = document.getElementById(id);
         if (el) { el.textContent = ""; el.style.display = "none"; }
     });
+    // Limpiar bordes rojos
+    ["edit-nombre", "edit-email"].forEach(id => {
+        const input = document.getElementById(id);
+        if (input) input.style.border = "1.5px solid #ddd";
+    });
 }
 
-// Limpia errores del formulario de contraseña
 function limpiarErroresPassword() {
     ["err-pass-actual", "err-pass-nueva", "err-pass-confirmar", "err-pass-general"].forEach(id => {
         const el = document.getElementById(id);
         if (el) { el.textContent = ""; el.style.display = "none"; }
     });
+    // Limpiar bordes rojos
+    ["pass-actual", "pass-nueva", "pass-confirmar"].forEach(id => {
+        const input = document.getElementById(id);
+        if (input) input.style.border = "1.5px solid #ddd";
+    });
 }
-
 // Muestra mensaje de feedback verde que desaparece en 4 segundos
 function mostrarFeedback(idDiv, mensaje) {
     const div = document.getElementById(idDiv);

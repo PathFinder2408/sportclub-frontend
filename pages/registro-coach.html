@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Coach - SportClub</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="pantalla-formulario">
+
+    <div class="login-container">
+        <div class="register-card">
+
+            <!-- Logo -->
+            <div class="logo-container">
+                <a href="../index.html">
+                    <img src="../assets/img/logo_empresa_letra_v1.png" alt="Logo SportClub" class="logo">
+                </a>
+            </div>
+            <p class="page-subtitle">Registro de Coach Deportivo</p>
+
+            <!-- Error general -->
+            <span id="error-general"
+                class="error-msg"
+                style="color:#dc3545; font-size:0.85rem; display:none; margin-bottom:15px; text-align:center; font-weight:bold;">
+            </span>
+
+            <form>
+
+                <!-- SECCIÓN 1: Acceso -->
+                <p class="section-title">Datos de acceso</p>
+
+                <div class="input-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email" placeholder="tu@correo.com">
+                    <span id="error-email" class="error-msg" style="color:#dc3545; font-size:0.8rem; display:none; margin-top:4px;"></span>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="password">Contraseña</label>
+                        <input type="password" id="password" name="password" placeholder="Mínimo 8 caracteres">
+                        <p class="password-hint">Mínimo 8 caracteres</p>
+                        <span id="error-password" class="error-msg" style="color:#dc3545; font-size:0.8rem; display:none; margin-top:4px;"></span>
+                    </div>
+                    <div class="input-group">
+                        <label for="password2">Repetir contraseña</label>
+                        <input type="password" id="password2" name="password2" placeholder="Repetí tu contraseña">
+                        <span id="error-password2" class="error-msg" style="color:#dc3545; font-size:0.8rem; display:none; margin-top:4px;"></span>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 2: Datos personales -->
+                <p class="section-title">Datos personales</p>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre">
+                        <span id="error-nombre" class="error-msg" style="color:#dc3545; font-size:0.8rem; display:none; margin-top:4px;"></span>
+                    </div>
+                    <div class="input-group">
+                        <label for="apellido">Apellido</label>
+                        <input type="text" id="apellido" name="apellido" placeholder="Tu apellido">
+                        <span id="error-apellido" class="error-msg" style="color:#dc3545; font-size:0.8rem; display:none; margin-top:4px;"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="fecha_nacimiento">Fecha de nacimiento</label>
+                        <input type="date" id="fecha_nacimiento" name="fecha_nacimiento">
+                    </div>
+                    <div class="input-group">
+                        <label for="genero">Género</label>
+                        <select id="genero" name="genero">
+                            <option value="" disabled selected>Seleccioná...</option>
+                            <option value="masculino">Masculino</option>
+                            <option value="femenino">Femenino</option>
+                            <option value="no_binario">No binario</option>
+                            <option value="prefiero_no_decir">Prefiero no decir</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 3: Información profesional -->
+                <p class="section-title">Información profesional</p>
+
+                <div class="input-group" style="margin-bottom: 20px;">
+                    <label style="display:block; margin-bottom:10px; color:#333; font-weight:600; font-size:0.9rem;">
+                        ¿Cuál es tu especialidad principal?
+                    </label>
+                    <div class="options-grid">
+                        <label class="option-label">
+                            <input type="radio" name="especialidad" value="crossfit"> <span>CrossFit</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="especialidad" value="funcional"> <span>Funcional</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="especialidad" value="yoga"> <span>Yoga</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="especialidad" value="pilates"> <span>Pilates</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="especialidad" value="natacion"> <span>Natación</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="especialidad" value="boxeo"> <span>Boxeo</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="especialidad" value="spinning"> <span>Spinning</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="radio" name="especialidad" value="otro"> <span>Otro</span>
+                        </label>
+                    </div>
+                    <span id="error-especialidad" class="error-msg" style="color:#dc3545; font-size:0.8rem; display:none; margin-top:4px;"></span>
+                </div>
+
+                <div class="input-group" style="margin-bottom: 20px;">
+                    <label style="display:block; margin-bottom:10px; color:#333; font-weight:600; font-size:0.9rem;">
+                        ¿Qué otras disciplinas manejas? <span style="font-weight:400; color:#888;">(podés elegir más de una)</span>
+                    </label>
+                    <div class="options-grid">
+                        <label class="option-label">
+                            <input type="checkbox" name="otras_disciplinas" value="crossfit"> <span>CrossFit</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="otras_disciplinas" value="funcional"> <span>Funcional</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="otras_disciplinas" value="yoga"> <span>Yoga</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="otras_disciplinas" value="pilates"> <span>Pilates</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="otras_disciplinas" value="natacion"> <span>Natación</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="otras_disciplinas" value="boxeo"> <span>Boxeo</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="otras_disciplinas" value="nutricion"> <span>Nutrición deportiva</span>
+                        </label>
+                        <label class="option-label">
+                            <input type="checkbox" name="otras_disciplinas" value="rehabilitacion"> <span>Rehabilitación</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- SECCIÓN 4: Experiencia -->
+                <p class="section-title">Experiencia y certificación</p>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="experiencia">Años de experiencia</label>
+                        <select id="experiencia" name="experiencia">
+                            <option value="" disabled selected>Seleccioná...</option>
+                            <option value="menos_1">Menos de 1 año</option>
+                            <option value="1_3">1 a 3 años</option>
+                            <option value="3_5">3 a 5 años</option>
+                            <option value="5_10">5 a 10 años</option>
+                            <option value="mas_10">Más de 10 años</option>
+                        </select>
+                        <span id="error-experiencia" class="error-msg" style="color:#dc3545; font-size:0.8rem; display:none; margin-top:4px;"></span>
+                    </div>
+                    <div class="input-group">
+                        <label for="certificacion">Certificación principal</label>
+                        <input type="text" id="certificacion" name="certificacion"
+                               placeholder="Ej: CrossFit Level 2, ACE, NSCA">
+                    </div>
+                </div>
+
+                <div class="input-group" style="margin-bottom: 24px;">
+                    <label for="biografia">Biografía / Descripción personal</label>
+                    <textarea id="biografia" name="biografia"
+                              placeholder="Cuéntanos un poco sobre ti, tu filosofía de entrenamiento y lo que te motiva como coach..."
+                              style="width:100%; padding:10px 14px; border:1.5px solid #ddd; border-radius:8px;
+                                     font-size:0.9rem; font-family:inherit; resize:vertical; min-height:90px;
+                                     transition: border-color 0.2s;"></textarea>
+                </div>
+
+                <hr class="divider">
+
+                <button type="submit" class="login-btn"
+                        style="background: #0d6efd;">
+                    Crear cuenta Coach
+                </button>
+
+            </form>
+
+            <div class="login-link">
+                ¿Ya tenés cuenta? <a href="login.html">Iniciá sesión</a>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="../js/registro-coach.js"></script>
+</body>
+</html>
