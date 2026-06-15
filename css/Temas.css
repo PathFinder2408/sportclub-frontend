@@ -1,0 +1,302 @@
+/* ============================================================
+   temas.css
+   Estilos de los 4 temas del dashboard SportClub.
+   Cada tema se activa agregando una clase al <body>:
+   tema-claro | tema-oscuro | tema-deportivo | tema-imagen
+   ============================================================ */
+
+
+/* ============================================================
+   TEMA CLARO (por defecto — sin cambios visuales)
+   ============================================================ */
+.tema-claro {
+    background-color: #f4f6f9;
+}
+.tema-claro .dash-header {
+    background-color: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.tema-claro .dash-sidebar {
+    background-color: #fff;
+    border-right: 1px solid #e0e0e0;
+}
+.tema-claro .dash-card {
+    background-color: #fff;
+}
+
+
+/* ============================================================
+   TEMA OSCURO
+   Fondo oscuro, sidebar negro, cards gris oscuro, texto claro.
+   ============================================================ */
+.tema-oscuro {
+    background-color: #0f1117;
+    color: #e0e0e0;
+}
+
+/* Header oscuro */
+.tema-oscuro .dash-header {
+    background-color: #1a1d27;
+    border-bottom: 1px solid #2a2d3a;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+}
+.tema-oscuro .dash-header img {
+    filter: brightness(1.1);
+}
+
+/* Sidebar oscuro */
+.tema-oscuro .dash-sidebar {
+    background-color: #13151f;
+    border-right: 1px solid #2a2d3a;
+}
+.tema-oscuro .dash-sidebar ul li a {
+    color: #aab0c0;
+}
+.tema-oscuro .dash-sidebar ul li a:hover,
+.tema-oscuro .dash-sidebar ul li.active a {
+    background-color: rgba(255,255,255,0.07);
+    color: #fff;
+}
+
+/* Cards oscuras */
+.tema-oscuro .dash-card {
+    background-color: #1e2130;
+    border: 1px solid #2a2d3a;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    color: #e0e0e0;
+}
+.tema-oscuro .dash-card h2,
+.tema-oscuro .dash-card h3,
+.tema-oscuro .dash-card h4 {
+    color: #ffffff;
+}
+.tema-oscuro .dash-card p {
+    color: #aab0c0;
+}
+
+/* Tabla oscura */
+.tema-oscuro .dash-table {
+    color: #e0e0e0;
+}
+.tema-oscuro .dash-table thead tr {
+    background-color: #252838;
+}
+.tema-oscuro .dash-table thead th {
+    color: #ccc;
+    border-bottom: 1px solid #2a2d3a;
+}
+.tema-oscuro .dash-table tbody tr {
+    border-bottom: 1px solid #2a2d3a;
+}
+.tema-oscuro .dash-table tbody tr:hover {
+    background-color: #252838;
+}
+.tema-oscuro .dash-table td {
+    color: #ddd;
+}
+
+/* Botones outline en header */
+.tema-oscuro .btn-dash-outline {
+    border-color: #444;
+    color: #ccc;
+}
+.tema-oscuro .btn-dash-outline:hover {
+    background-color: #252838;
+}
+
+/* Texto de stats */
+.tema-oscuro .dash-card h3[style*="color: #666"] {
+    color: #888 !important;
+}
+
+
+/* ============================================================
+   TEMA DEPORTIVO
+   Gradiente en header y sidebar, cards con acento de color,
+   estilo dinámico y energético.
+   ============================================================ */
+.tema-deportivo {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+}
+
+/* Header con gradiente según rol */
+.tema-deportivo .dash-header {
+    background: linear-gradient(90deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border-bottom: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+.tema-deportivo .dash-header .btn-dash-outline {
+    border-color: rgba(255,255,255,0.4);
+    color: #fff;
+}
+.tema-deportivo .dash-header .btn-dash-outline:hover {
+    background: rgba(255,255,255,0.1);
+}
+.tema-deportivo .dash-header span {
+    color: #fff !important;
+}
+
+/* Sidebar con degradado oscuro */
+.tema-deportivo .dash-sidebar {
+    background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+    border-right: none;
+    box-shadow: 4px 0 16px rgba(0,0,0,0.15);
+}
+.tema-deportivo .dash-sidebar ul li a {
+    color: #a0b0c8;
+    border-radius: 8px;
+    margin: 2px 8px;
+    transition: all 0.2s;
+}
+.tema-deportivo .dash-sidebar ul li a:hover,
+.tema-deportivo .dash-sidebar ul li.active a {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    padding-left: 20px;
+}
+
+/* Cards con borde de acento superior */
+.tema-deportivo .dash-card {
+    background: #fff;
+    border-top: 3px solid var(--color-rol);
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.tema-deportivo .dash-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+/* Tabla con header de acento */
+.tema-deportivo .dash-table thead tr {
+    background: linear-gradient(90deg, #1a1a2e, #0f3460);
+}
+.tema-deportivo .dash-table thead th {
+    color: #fff;
+    border: none;
+}
+.tema-deportivo .dash-table tbody tr:hover {
+    background-color: #f0f4ff;
+}
+
+/* Fondo del main con patrón sutil */
+.tema-deportivo .dash-main {
+    background: transparent;
+}
+
+
+/* ============================================================
+   TEMA IMAGEN
+   Fondo con imagen deportiva, overlay semitransparente,
+   cards con efecto glassmorphism.
+   ============================================================ */
+.tema-imagen {
+    background-image: url('../assets/img/fondo-deporte.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+}
+
+/* Overlay oscuro sobre la imagen */
+.tema-imagen::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Todo el contenido encima del overlay */
+.tema-imagen .dash-header,
+.tema-imagen .dash-container,
+.tema-imagen .dash-sidebar,
+.tema-imagen .dash-main {
+    position: relative;
+    z-index: 1;
+}
+
+/* Header semitransparente */
+.tema-imagen .dash-header {
+    background: rgba(15, 20, 40, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.tema-imagen .dash-header .btn-dash-outline {
+    border-color: rgba(255,255,255,0.35);
+    color: #fff;
+}
+.tema-imagen .dash-header span {
+    color: #fff !important;
+}
+
+/* Sidebar glassmorphism */
+.tema-imagen .dash-sidebar {
+    background: rgba(15, 20, 40, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-right: 1px solid rgba(255,255,255,0.08);
+}
+.tema-imagen .dash-sidebar ul li a {
+    color: #b0c0d8;
+    border-radius: 8px;
+    margin: 2px 8px;
+}
+.tema-imagen .dash-sidebar ul li a:hover,
+.tema-imagen .dash-sidebar ul li.active a {
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+}
+
+/* Cards glassmorphism */
+.tema-imagen .dash-card {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    color: #fff;
+}
+.tema-imagen .dash-card h2,
+.tema-imagen .dash-card h3,
+.tema-imagen .dash-card h4,
+.tema-imagen .dash-card p,
+.tema-imagen .dash-card span:not([style*="background"]) {
+    color: #fff;
+}
+.tema-imagen .dash-card h3[style*="color: #666"] {
+    color: rgba(255,255,255,0.7) !important;
+}
+
+/* Tabla glassmorphism */
+.tema-imagen .dash-table {
+    color: #fff;
+}
+.tema-imagen .dash-table thead tr {
+    background: rgba(255,255,255,0.15);
+}
+.tema-imagen .dash-table thead th {
+    color: #fff;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+.tema-imagen .dash-table tbody tr {
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.tema-imagen .dash-table tbody tr:hover {
+    background: rgba(255,255,255,0.08);
+}
+.tema-imagen .dash-table td {
+    color: #e8e8e8;
+}
+
+/* Card title en tema imagen */
+.tema-imagen .card-title {
+    color: #fff !important;
+}

@@ -1,0 +1,164 @@
+/* ============================================================
+   navbar.css
+   Estilo elegante glassmorphism para el header de todos
+   los dashboards. Se aplica encima del style.css base.
+   ============================================================ */
+
+/* ── Header principal ── */
+.dash-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    height: 62px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* ── Logo ── */
+.dash-logo img {
+    height: 38px;
+    object-fit: contain;
+    transition: transform 0.2s;
+}
+.dash-logo img:hover {
+    transform: scale(1.04);
+}
+
+/* ── Acciones del header ── */
+.dash-user-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ── Nombre del usuario ── */
+.dash-user-actions span {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #444;
+    letter-spacing: 0.2px;
+}
+
+/* ── Botones del header ── */
+.btn-dash-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border-radius: 22px;
+    border: 1.5px solid rgba(0,0,0,0.12);
+    background: transparent;
+    color: #444;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+}
+.btn-dash-outline:hover {
+    background: rgba(0,0,0,0.05);
+    border-color: rgba(0,0,0,0.2);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+/* ── Botón cerrar sesión — rojo suave ── */
+.btn-logout {
+    border-color: rgba(220, 53, 69, 0.3);
+    color: #dc3545;
+}
+.btn-logout:hover {
+    background: rgba(220, 53, 69, 0.08);
+    border-color: rgba(220, 53, 69, 0.5);
+}
+
+/* ── Sidebar ── */
+.dash-sidebar {
+    width: 200px;
+    min-height: calc(100vh - 62px);
+    background: #fff;
+    border-right: 1px solid rgba(0,0,0,0.07);
+    padding: 20px 12px;
+}
+
+.dash-sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dash-sidebar ul li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: #666;
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.18s ease;
+    letter-spacing: 0.1px;
+}
+
+.dash-sidebar ul li a:hover {
+    background: rgba(0,0,0,0.05);
+    color: #222;
+    padding-left: 18px;
+}
+
+.dash-sidebar ul li.active a {
+    background: var(--color-rol, #6f42c1);
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+/* ── Temas oscuro/deportivo/imagen — ajustar colores del navbar ── */
+.tema-oscuro .dash-header,
+.tema-deportivo .dash-header,
+.tema-imagen .dash-header {
+    background: rgba(15, 20, 40, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+
+.tema-oscuro .dash-user-actions span,
+.tema-deportivo .dash-user-actions span,
+.tema-imagen .dash-user-actions span {
+    color: #e0e0e0 !important;
+}
+
+.tema-oscuro .btn-dash-outline,
+.tema-deportivo .btn-dash-outline,
+.tema-imagen .btn-dash-outline {
+    border-color: rgba(255,255,255,0.25);
+    color: #e0e0e0;
+}
+.tema-oscuro .btn-dash-outline:hover,
+.tema-deportivo .btn-dash-outline:hover,
+.tema-imagen .btn-dash-outline:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.4);
+}
+
+.tema-oscuro .btn-logout,
+.tema-deportivo .btn-logout,
+.tema-imagen .btn-logout {
+    border-color: rgba(220,53,69,0.4);
+    color: #ff6b7a;
+}

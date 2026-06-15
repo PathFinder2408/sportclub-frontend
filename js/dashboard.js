@@ -1,27 +1,34 @@
 // js/dashboard.js
-
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. Obtener usuario del localStorage
+
+    // Obtener usuario del localStorage
     const userStr = localStorage.getItem("user");
 
-    if (userStr) {
-        const user = JSON.parse(userStr);
-        
-        // 2. Mostrar el nombre del usuario en el dashboard
-        const welcomeElement = document.getElementById("user-fullname");
-        if (welcomeElement) {
-            welcomeElement.textContent = user.fullname;
-        }
-    } else {
-        // Opcional: Si no hay usuario en localStorage, devolver al login
+    if (!userStr) {
         window.location.href = "login.html";
+        return;
     }
 
-    // 3. Lógica para el botón de cerrar sesión
+    const user = JSON.parse(userStr);
+
+    // Rellenar datos dinámicamente
+    const elNombre   = document.getElementById("user-nombre");
+    const elFullname = document.getElementById("user-fullname");
+    const elEmail    = document.getElementById("user-email");
+    const elRol      = document.getElementById("user-rol");
+
+    if (elNombre)   elNombre.textContent   = user.full_name.split(" ")[0];
+    if (elFullname) elFullname.textContent = user.full_name;
+    if (elEmail)    elEmail.textContent    = user.email;
+    if (elRol)      elRol.textContent      = user.role;
+
+    // Botón cerrar sesión
     const logoutBtns = document.querySelectorAll(".btn-logout");
     logoutBtns.forEach(btn => {
         btn.addEventListener("click", () => {
+            localStorage.removeItem("token");
             localStorage.removeItem("user");
         });
     });
+
 });

@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Usuario - SportClub</title>
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/temas.css">
+    <link rel="stylesheet" href="../css/navbar.css">
 </head>
 <!-- La clase theme-user aplica el color AZUL obligatorio -->
 <body class="dashboard-body theme-user">
@@ -15,7 +17,7 @@
             <img src="../assets/img/logo_empresa_letra_v1.png" alt="Logo SportClub">
         </div>
         <div class="dash-user-actions">
-            <a href="#" class="btn-dash-outline">👤 Mi Perfil</a>
+            <a href="perfil.html" class="btn-dash-outline">👤 Mi Perfil</a>
             <a href="login.html" class="btn-dash-outline btn-logout">🚪 Cerrar Sesión</a>
         </div>
     </header>
@@ -37,15 +39,15 @@
             <!-- Bienvenida y Perfil Rápido -->
             <div class="dash-row">
                 <div class="dash-card welcome-card" style="flex: 2;">
-                    <h2>¡Hola, Javier! 👋</h2>
+                    <h2>¡Hola, <span id="user-nombre">...</span>! 👋</h2>
                     <p>Bienvenido a tu panel. Continúa entrenando para alcanzar tus metas y lograr tu mejor versión.</p>
                 </div>
                 
                 <div class="dash-card profile-card" style="flex: 1;">
                     <h3>Perfil Rápido</h3>
-                    <p><strong>Nombre:</strong> Javier Ahumada</p>
-                    <p><strong>Correo:</strong> javier@correo.cl</p>
-                    <p><strong>Deporte:</strong> Musculación</p>
+                        <p><strong>Nombre:</strong> <span id="user-fullname">...</span></p>
+                        <p><strong>Correo:</strong> <span id="user-email">...</span></p>
+                        <p><strong>Rol:</strong> <span id="user-rol">...</span></p>
                 </div>
             </div>
 
@@ -104,6 +106,8 @@
 
         </main>
     </div>
+<script src="../js/tema.js"></script>
+<script src="../js/dashboard.js"></script>
 
 </body>
 </html>
